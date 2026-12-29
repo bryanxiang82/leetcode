@@ -1,0 +1,29 @@
+# ============================================================================
+# pubspec.yaml — The Project Manifest (like package.json or pom.xml)
+# ============================================================================
+# Every Flutter project has a pubspec.yaml at its root. It defines:
+# 1. App metadata (name, description, version)
+# 2. Dart SDK constraints
+# 3. External packages from https://pub.dev
+# 4. Assets, fonts, and Material Design icon support
+
+name: flutter_2day_masterclass
+description: A self-guided 2-Day Flutter Masterclass covering Dart, Widget, State, MaterialApp, Scaffold, StatelessWidget, StatefulWidget, build(), and setState().
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  # Enables the pre-bundled Material Design icon font (Icons.add, Icons.check, etc.)
+  uses-material-design: true

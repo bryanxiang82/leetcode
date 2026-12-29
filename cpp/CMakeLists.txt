@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.16)
+project(sharded_allocator LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_executable(sharded_allocator_test sharded_allocator_test.cpp)
+add_executable(lock_free_queue_test lock_free_queue_test.cpp)
+
+if(MSVC)
+  target_compile_options(sharded_allocator_test PRIVATE /W4 /permissive- /EHsc)
+  target_compile_options(lock_free_queue_test PRIVATE /W4 /permissive- /EHsc)
+else()
+  target_compile_options(sharded_allocator_test PRIVATE -Wall -Wextra -Wpedantic)
+  target_compile_options(lock_free_queue_test PRIVATE -Wall -Wextra -Wpedantic)
+  find_package(Threads REQUIRED)
+  target_link_libraries(sharded_allocator_test PRIVATE Threads::Threads)
+  target_link_libraries(lock_free_queue_test PRIVATE Threads::Threads)
+endif()
